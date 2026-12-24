@@ -1,0 +1,49 @@
+
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Navigation touch targets */
+nav a {
+    display: inline-block;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 12px;
+    margin: 4px;
+    line-height: 24px;
+}
+
+/* Contact form controls */
+input,
+textarea,
+button {
+    min-height: 44px;
+    padding: 10px;
+    margin: 4px 0;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 120px;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
