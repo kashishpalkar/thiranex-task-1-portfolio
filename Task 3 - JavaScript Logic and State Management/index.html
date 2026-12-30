@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskFlow - A smart and simple task management application.">
+    <title>TaskFlow | Smart Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">T</div>
+                <h1>TaskFlow</h1>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-heading">MENU</p>
+
+                <nav class="sidebar-nav" aria-label="Task filters">
+                    <button class="nav-item active" data-filter="all">
+                        <span>▦</span>
+                        All Tasks
+                        <span class="nav-count" id="allCount">0</span>
+                    </button>
+
+                    <button class="nav-item" data-filter="active">
+                        <span>◷</span>
+                        Active
+                        <span class="nav-count" id="activeCount">0</span>
+                    </button>
+
+                    <button class="nav-item" data-filter="completed">
+                        <span>✓</span>
+                        Completed
+                        <span class="nav-count" id="completedCount">0</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-avatar">KP</div>
+                <div>
+                    <h3>My Workspace</h3>
+                    <p>Personal account</p>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="welcome-text">YOUR PRODUCTIVITY SPACE</p>
+                    <h2>My Tasks</h2>
+                </div>
+
+                <div class="today-date" id="todayDate"></div>
+            </header>
+
+
+            <!-- Dashboard Statistics -->
+            <section class="stats-grid" aria-label="Task statistics">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Tasks</span>
+                        <span class="stat-icon">▦</span>
+                    </div>
+                    <h3 id="totalTasks">0</h3>
+                    <p>All your tasks</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <span class="stat-icon">✓</span>
+                    </div>
+                    <h3 id="completedTasks">0</h3>
+                    <p>Tasks finished</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending</span>
+                        <span class="stat-icon">◷</span>
+                    </div>
+                    <h3 id="pendingTasks">0</h3>
+                    <p>Tasks remaining</p>
+                </article>
+
+            </section>
+
+
+            <!-- Progress Section -->
+            <section class="progress-section">
+                <div class="progress-info">
+                    <div>
+                        <p class="section-label">YOUR PROGRESS</p>
+                        <h3>Daily Productivity</h3>
+                    </div>
+
+                    <strong id="progressPercentage">0%</strong>
+                </div>
+
+                <div
+                    class="progress-track"
+                    role="progressbar"
+                    aria-label="Task completion progress"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                    id="progressBar"
+                >
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </section>
+
+
+            <!-- Task Management -->
+            <section class="tasks-section">
+
+                <div class="tasks-header">
+                    <div>
+                        <p class="section-label">STAY ORGANIZED</p>
+                        <h3>My Task List</h3>
+                    </div>
+
+                    <button class="add-task-btn" id="openTaskForm">
+                        + Add New Task
+                    </button>
+                </div>
+
+
+                <!-- Search and Filters -->
+                <div class="task-toolbar">
+
+                    <label class="search-box">
+                        <span>⌕</span>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search your tasks..."
+                            aria-label="Search tasks"
+                        >
+                    </label>
+
+                    <label class="priority-filter">
+                        <span class="sr-only">Filter by priority</span>
+                        <select id="priorityFilter">
+                            <option value="all">All Priorities</option>
+                            <option value="high">High Priority</option>
+                            <option value="medium">Medium Priority</option>
+                            <option value="low">Low Priority</option>
+                        </select>
+                    </label>
+
+                </div>
+
+
+                <!-- Task List -->
+                <div class="task-list" id="taskList" aria-live="polite">
+
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">✦</div>
+                        <h3>Your workspace is clear!</h3>
+                        <p>Add your first task and start making progress.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="app-footer">
+                Made with focus and purpose · TaskFlow
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- Add / Edit Task Modal -->
+    <dialog class="task-dialog" id="taskDialog">
+
+        <form id="taskForm">
+
+            <div class="dialog-header">
+                <div>
+                    <p class="section-label">TASK DETAILS</p>
+                    <h2 id="dialogTitle">Create New Task</h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="close-dialog"
+                    id="closeTaskForm"
+                    aria-label="Close form"
+                >×</button>
+            </div>
+
+            <input type="hidden" id="taskId">
+
+            <div class="form-group">
+                <label for="taskTitle">Task Title</label>
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="What do you need to do?"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="taskDescription">Description</label>
+                <textarea
+                    id="taskDescription"
+                    placeholder="Add some details about your task..."
+                    rows="3"
+                ></textarea>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="taskPriority">Priority</label>
+                    <select id="taskPriority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDueDate">Due Date</label>
+                    <input type="date" id="taskDueDate">
+                </div>
+
+            </div>
+
+            <div class="dialog-actions">
+                <button type="button" class="cancel-btn" id="cancelTask">
+                    Cancel
+                </button>
+
+                <button type="submit" class="save-task-btn">
+                    Save Task
+                </button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+</body>
+</html>
